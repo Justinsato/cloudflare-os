@@ -52,6 +52,8 @@ import { CapturedConsoleLogsPrompt } from "./CapturedConsoleLogsPrompt";
 import ComposerAddMenu from "./ComposerAddMenu";
 import { ComposerModelSelector, type SelectedModel } from "./ComposerModelSelector";
 import { useComposerDraft } from "./draft/useComposerDraft";
+import { DictateButton } from "../CaddieVoiceButtons";
+import { appendDictation } from "../caddieVoice";
 import { buildComposerSubmission } from "./composerSubmission";
 import {
   applyComposerTextEdit,
@@ -1011,6 +1013,13 @@ export const ChatComposer = ({
 
           {/* Right actions */}
           <div className="ml-auto flex min-w-0 flex-shrink items-center gap-1.5">
+              {assistantName && (
+                <DictateButton
+                  disabled={isBlocked}
+                  onText={(said) => setInputValue((prev) => appendDictation(prev, said))}
+                  className="flex h-10 w-10 flex-shrink-0 cursor-pointer items-center justify-center rounded-lg text-kumo-inactive transition-colors hover:text-kumo-default aria-pressed:text-kumo-default disabled:cursor-not-allowed disabled:opacity-40 sm:h-8 sm:w-8"
+                />
+              )}
               <ComposerModelSelector
                 models={models}
                 selectedModel={selectedModel}

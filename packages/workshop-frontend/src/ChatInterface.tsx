@@ -162,6 +162,8 @@ import { BlueprintProposalNotice } from "./features/blueprint-updates/BlueprintP
 import { appliedBlueprintMerges } from "./features/blueprint-updates/blueprintProposal";
 import { formatUsageCost } from "./formatUsageCost";
 import CaddiePlanCard, { ChatQuickReplyContext, parseCaddiePlan } from "./features/chat/CaddiePlanCard";
+import CaddieChoicesCard, { parseCaddieChoices } from "./features/chat/CaddieChoicesCard";
+import { ReadAloudButton } from "./features/chat/CaddieVoiceButtons";
 
 /**
  * The selected chat's live (accepted but not yet materialized) change row stream, delivered via
@@ -1318,6 +1320,11 @@ function CodeBlock({ children, ...props }: ComponentPropsWithoutRef<"pre">) {
   if (language?.split(" ").includes("language-caddie-plan")) {
     const plan = parseCaddiePlan(code);
     if (plan) return <CaddiePlanCard plan={plan} />;
+  }
+  // A ```caddie-choices block is the answers Caddie offers: draw each as a button that sends it.
+  if (language?.split(" ").includes("language-caddie-choices")) {
+    const choices = parseCaddieChoices(code);
+    if (choices) return <CaddieChoicesCard choices={choices} />;
   }
 
   return (
@@ -6600,6 +6607,9 @@ function ChatInterface({
                                         <Copy size={15} />
                                       </button>
                                     </Tooltip>
+                                  )}
+                                  {hasMessageText && assistantName && (
+                                    <ReadAloudButton text={msg.message} className="flex cursor-pointer items-center rounded-md p-1 text-kumo-inactive transition-[color,transform] duration-150 ease-out hover:text-kumo-default focus-visible:text-kumo-default focus-visible:outline-none active:scale-[0.96]" />
                                   )}
                                   {pendingChange && (() => {
                                     const label = getDiscardLabel(
