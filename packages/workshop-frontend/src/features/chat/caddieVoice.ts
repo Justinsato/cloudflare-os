@@ -1,5 +1,5 @@
 /**
- * Voice for a workspace with a named assistant (Caddie): dictation into the composer and reading a
+ * Voice in every workspace chat: dictation into the composer and reading a
  * reply aloud. Both use the browser's own speech services, so nothing leaves the page through a new
  * route and a browser without them simply shows no button.
  */
