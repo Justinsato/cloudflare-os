@@ -6608,7 +6608,7 @@ function ChatInterface({
                                       </button>
                                     </Tooltip>
                                   )}
-                                  {hasMessageText && assistantName && (
+                                  {hasMessageText && (
                                     <ReadAloudButton text={msg.message} className="flex cursor-pointer items-center rounded-md p-1 text-kumo-inactive transition-[color,transform] duration-150 ease-out hover:text-kumo-default focus-visible:text-kumo-default focus-visible:outline-none active:scale-[0.96]" />
                                   )}
                                   {pendingChange && (() => {
